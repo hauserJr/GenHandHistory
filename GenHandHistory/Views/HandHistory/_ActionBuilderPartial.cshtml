@@ -1,0 +1,149 @@
+﻿@* 儲存於 Views/Shared/_ActionBuilderPartial.cshtml *@
+@model GenHandHistory.Models.ActionBuilderViewModel
+
+@{
+    // 這個 Partial View 包含一個行動建立器的完整 UI。
+    // 它使用傳入的 Prefix 來確保所有 HTML 元素的 ID 都是唯一的。
+}
+
+<div class="p-3 border rounded-3 mb-3" id="@(Model.Prefix)-container">
+    <div class="row g-3 align-items-end">
+        <!-- 玩家選擇 -->
+        <div class="col-md-3">
+            <label for="@(Model.Prefix)-action-player" class="form-label">玩家</label>
+            <select id="@(Model.Prefix)-action-player" class="form-select action-player-select">
+    <option value="">-- 請選擇玩家 --</option>
+</select>
+        </div>
+        <!-- 行動選擇 -->
+        <div class="col-md-3">
+            <label for="@(Model.Prefix)-action-type" class="form-label">行動</label>
+            <select id="@(Model.Prefix)-action-type" class="form-select action-type-select" onchange="@(Model.Prefix)SeelctChange()">
+                <option value="fold">棄牌 (Fold)</option>
+                <option value="check">過牌 (Check)</option>
+                <option value="call">跟注 (Call)</option>
+                <option value="bet">下注 (Bet)</option>
+                <option value="raise">加注 (Raise)</option>
+            </select>
+        </div>
+        <!-- 金額輸入 -->
+        <div class="col-md-4 @(Model.Prefix)-action-bigblind-group" style="display: none;">
+            <label for="@(Model.Prefix)-action-bigblind" class="form-label">BB</label>
+            <div class="input-group">
+                <input type="number" id="@(Model.Prefix)-action-bigblind" class="form-control action-bigblind-input" placeholder="輸入BB" value="0">
+                <span class="input-group-text">BB</span>
+            </div>
+        </div>
+        <!-- 操作按鈕 -->
+        <div class="col-md-2">
+            <button type="button" class="btn btn-success w-100 @(Model.Prefix)-add-action-btn" onclick="@(Model.Prefix)Add()">新增</button>
+        </div>
+    </div>
+</div>
+
+<!-- 顯示行動線的區域 -->
+<div>
+    <label class="form-label">已建立的行動線：</label>
+    <textarea class="form-control @(Model.Prefix)-action-sequence-display" rows="5" readonly placeholder="此處將顯示您建立的行動順序..."></textarea>
+</div>
+
+<!-- 移除上一步按鈕 -->
+<div class="text-end mt-2">
+    <button type="button" class="btn btn-sm btn-outline-primary @(Model.Prefix)-remove-last-action-btn" onclick="GenHandHistory()">產生牌譜</button>
+    <button type="button" class="btn btn-sm btn-outline-danger @(Model.Prefix)-remove-last-action-btn" onclick="@(Model.Prefix)Remove()">移除上一步</button>
+</div>
+
+<!-- 用於儲存最終行動線字串到 Model 的隱藏欄位 -->
+<input type="hidden" id="@Model.TargetProperty" class="@(Model.Prefix)-action-sequence-hidden-input" />
+
+
+<script>
+    updatePlayer();
+    function @(Model.Prefix)SeelctChange(){
+        var selectedAction = $('#@(Model.Prefix)-action-type').val();
+        // 只有當行動是 bet 或 raise 時，才顯示金額輸入框
+        $('#@(Model.Prefix)-action-bigblind').val(0);
+        var bigblindGroup = document.getElementsByClassName('@(Model.Prefix)-action-bigblind-group')[0];
+        if (selectedAction === 'bet' || selectedAction === 'raise') {
+            bigblindGroup.style.display = 'block';
+        } else {
+            bigblindGroup.style.display = 'none';
+        }
+    }
+
+
+    function @(Model.Prefix)Add(){
+
+        var form = $('#@(Model.Prefix)Form');
+        var playerCheck = PlayerCheck();
+        if (!form.valid() || !playerCheck) {
+            alert('請先完成目前分頁中的所有必填欄位！');
+        }
+        else {
+            // 新增
+            var heroOrPlayer = $('#@(Model.Prefix)-action-player').val().split(',')[0] == $('#HeroPosition').val().split(',')[0] ? "Hero ":"";
+            var position = $('#@(Model.Prefix)-action-player').val().split(',')[0];
+            var bb = $('#@(Model.Prefix)-action-bigblind').val() == '0' ? "" : `${$('#@(Model.Prefix)-action-bigblind').val()} bb`;
+            var selectedAction = $('#@(Model.Prefix)-action-type').val();
+
+            // 1. 獲取輸入框的字串值
+            // 假設 Razor 已經將 @(Model.Prefix) 轉譯為 'preflop' 或 'flop'
+            var valueString = $('#@(Model.Prefix)-action-bigblind').val();
+
+            // 2. 使用 parseFloat() 將字串轉換為浮點數
+            var numericValue = parseFloat(valueString);
+
+            var isVaildBB = isNaN(numericValue) || numericValue <= 0;
+
+            if ((selectedAction === 'bet' || selectedAction === 'raise') && isVaildBB) {
+                alert('行動線bb數量錯誤，請輸入有效數值');
+            } else {
+                var hiddenInput = document.querySelector('.@(Model.Prefix)-action-sequence-hidden-input');
+                var displayTextArea =  document.querySelector('.@(Model.Prefix)-action-sequence-display');
+                var newLine = `${heroOrPlayer}${position.split(',')[0]} ${selectedAction} ${bb}`;
+                var existingText = displayTextArea.value ? `${displayTextArea.value}\n${newLine}` : newLine;
+                displayTextArea.value = existingText;
+                hiddenInput.value = existingText;
+                $('#@(Model.Prefix)-action-bigblind').val(0);
+            }
+        }
+    }
+
+    function @(Model.Prefix)Remove(){
+        // 移除
+        var displayTextArea =  document.querySelector('.@(Model.Prefix)-action-sequence-display');
+        var currentActions = displayTextArea.value.split('\n');
+
+        if (currentActions.length > 0 && currentActions[0]) {
+
+            currentActions.pop();
+
+            const newText = currentActions.join('\n');
+
+            displayTextArea.value = newText;
+
+            var hiddenInput = document.querySelector('.@(Model.Prefix)-action-sequence-hidden-input');
+            hiddenInput.value = newText;
+
+        }
+    }
+
+    function PlayerCheck(){
+        let valid = true;
+            document.querySelectorAll('#players-container .player-input').forEach(function (el) {
+            const pos = el.querySelector('.player-position').value;
+            const stack = el.querySelector('.player-stack').value;
+            el.querySelector('.player-position-error').textContent = '';
+            el.querySelector('.player-stack-error').textContent = '';
+            if (!pos) {
+                el.querySelector('.player-position-error').textContent = '請選擇 Player 位置';
+                valid = false;
+            }
+            if (!stack) {
+                el.querySelector('.player-stack-error').textContent = '請輸入 Player 籌碼';
+                valid = false;
+            }
+        });
+        return valid;
+    }
+</script>

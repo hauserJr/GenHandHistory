@@ -1,0 +1,61 @@
+﻿<!-- 英雄區塊 -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4">提升您的決策，主宰牌桌</h1>
+        <p class="lead my-4">
+            從牌譜分析到勝率計算，我們提供您在撲克桌上所需的一切專業工具，讓數據成為您最強的盟友。
+        </p>
+        <a href="#tools" class="btn btn-primary btn-lg fw-bold px-4">開始使用工具</a>
+        <a href="#" class="btn btn-outline-light btn-lg fw-bold px-4 ms-2">了解更多</a>
+    </div>
+</section>
+
+<!-- 工具介紹區塊 -->
+<section id="tools" class="py-5">
+    <div class="container">
+        <h2 class="text-center section-title">核心工具</h2>
+        <div class="row g-4">
+            <!-- 卡片 1: 牌譜產生器 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card tool-card text-center text-white">
+                    <div class="card-body p-4">
+                        <i class="bi bi-journal-text tool-icon mb-3"></i>
+                        <h5 class="card-title fw-bold">牌譜產生器</h5>
+                        <p class="card-text text-white-50">
+                            輕鬆建立、編輯並分享您的手牌紀錄。是與教練或朋友討論牌局的最佳工具。
+                        </p>
+                        <a href="@Url.Action("Index", "HandHistory")" class="btn btn-outline-primary mt-auto">前往產生器</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片 2: 勝率計算機 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card tool-card text-center text-white">
+                    <div class="card-body p-4">
+                        <i class="bi bi-calculator-fill tool-icon mb-3"></i>
+                        <h5 class="card-title fw-bold">勝率計算機</h5>
+                        <p class="card-text text-white-50">
+                            在任何牌局情境下，精準計算您與對手的勝率 (Equity)，做出最有利可圖的決策。
+                        </p>
+                        <a href="#" class="btn btn-outline-primary mt-auto">開始計算</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片 3: 範圍分析器 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card tool-card text-center text-white">
+                    <div class="card-body p-4">
+                        <i class="bi bi-grid-3x3-gap-fill tool-icon mb-3"></i>
+                        <h5 class="card-title fw-bold">範圍分析器</h5>
+                        <p class="card-text text-white-50">
+                            視覺化地建立、儲存和分析您與對手的起手牌範圍，洞悉對手的可能持倉。
+                        </p>
+                        <a href="#" class="btn btn-outline-primary mt-auto">分析範圍</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

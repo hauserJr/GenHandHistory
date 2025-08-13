@@ -1,0 +1,700 @@
+﻿@* Views/Home/PokerSetup.cshtml *@
+@model GenHandHistory.Models.PokerSetupViewModel
+
+@{
+    ViewData["Title"] = "撲克情境設定";
+}
+<style>
+
+
+    .main-container {
+        max-width: 900px;
+        color: #e0e0e0;
+    }
+
+    .form-label {
+        color: #adb5bd;
+    }
+
+    .tab-content {
+        background-color: var(--poker-secondary-dark);
+        border: 1px solid var(--poker-border-color);
+        border-top: none;
+        padding: 2rem;
+        border-radius: 0 0 0.375rem 0.375rem;
+    }
+
+    .nav-tabs {
+        border-bottom-color: var(--poker-border-color);
+    }
+
+        .nav-tabs .nav-link {
+            background-color: transparent;
+            border-color: var(--poker-border-color) var(--poker-border-color) var(--poker-secondary-dark);
+            color: #adb5bd;
+        }
+
+            .nav-tabs .nav-link.active {
+                background-color: var(--poker-secondary-dark);
+                color: #fff;
+                border-color: var(--poker-border-color) var(--poker-border-color) var(--poker-secondary-dark);
+            }
+
+    .player-setup-card {
+        background-color: #2a2a2e;
+        border: 1px solid #444;
+        height: 100%;
+    }
+
+    .form-control, .form-select {
+        background-color: #2a2a2e;
+        color: #fff;
+        border-color: #444;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #2a2a2e;
+            color: #fff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(var(--poker-primary-rgb), 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #6c757d;
+        }
+
+    .input-group-text {
+        background-color: #343a40;
+        border-color: #444;
+        color: #adb5bd;
+    }
+
+    .field-validation-error {
+        color: #dc3545;
+        font-size: 0.875em;
+        margin-top: 0.25rem;
+    }
+
+    .form-text a {
+        color: #0d6efd;
+        text-decoration: none;
+    }
+
+        .form-text a:hover {
+            text-decoration: underline;
+        }
+    /* --- Modal 的自訂深色風格 --- */
+    .modal-content {
+        background-color: #1e1e1e; /* 使用與 Tab 內容相同的背景色 */
+        border: 1px solid #333;
+        color: #e0e0e0;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid #333; /* 分隔線顏色 */
+    }
+
+    /* 確保關閉按鈕在深色背景下可見 */
+    .modal-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    .modal-footer {
+        border-top: 1px solid #333; /* 分隔線顏色 */
+    }
+
+    /* 讓 Modal 中的按鈕與主題更搭 */
+    .modal-footer .btn-secondary {
+        background-color: #495057;
+        border-color: #495057;
+    }
+
+</style>
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">手牌及牌面表示方法</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-dark">
+                <div class="card bg-dark">
+                    <div class="card-header">
+                        手牌表示法說明
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <p class="lead text-center mb-4">
+                            在撲克中，我們使用一套標準化的簡寫來記錄手牌、公牌或整個牌局，這套系統結合了「點數」和「花色」的縮寫，讓溝通和分析更有效率。
+                        </p>
+
+                        <h3>組合結構</h3>
+                        <p>手牌的表示格式非常簡單：<code>[點數][花色]</code></p>
+                        <ul>
+                            <li><strong>點數 (Rank):</strong> 由牌的數字或英文字母表示 (例如 <code>A</code>, <code>K</code>, <code>T</code>, <code>7</code>)。</li>
+                            <li><strong>花色 (Suit):</strong> 由其英文單字的字首小寫字母表示 (<code>s</code>, <code>h</code>, <code>c</code>, <code>d</code>)。</li>
+                        </ul>
+
+                        <h3>花色表示 (Suits)</h3>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped text-center">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>縮寫 (Abbr.)</th>
+                                        <th>英文 (English)</th>
+                                        <th>中文 (Chinese)</th>
+                                        <th>符號 (Symbol)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>s</code></td>
+                                        <td class="text-light">Spade</td>
+                                        <td class="text-light">黑桃</td>
+                                        <td>♠️</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>h</code></td>
+                                        <td class="text-light">Heart</td>
+                                        <td class="text-light">紅心</td>
+                                        <td>♥️</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>c</code></td>
+                                        <td class="text-light">Club</td>
+                                        <td class="text-light">梅花</td>
+                                        <td>♣️</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>d</code></td>
+                                        <td class="text-light">Diamond</td>
+                                        <td class="text-light">方塊</td>
+                                        <td>♦️</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>點數表示 (Ranks)</h3>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped text-center">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>點數</th>
+                                        <th>代表意義</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>A</code></td><td class="text-light">Ace</td></tr>
+                                    <tr><td><code>K</code></td><td class="text-light">King</td></tr>
+                                    <tr><td><code>Q</code></td><td class="text-light">Queen</td></tr>
+                                    <tr><td><code>J</code></td><td class="text-light">Jack</td></tr>
+                                    <tr><td><code>T</code></td><td class="text-light">Ten (10)</td></tr>
+                                    <tr><td><code>9</code></td><td class="text-light">9</td></tr>
+                                    <tr><td><code>8</code></td><td class="text-light">8</td></tr>
+                                    <tr><td><code>7</code></td><td class="text-light">7</td></tr>
+                                    <tr><td><code>6</code></td><td class="text-light">6</td></tr>
+                                    <tr><td><code>5</code></td><td class="text-light">5</td></tr>
+                                    <tr><td><code>4</code></td><td class="text-light">4</td></tr>
+                                    <tr><td><code>3</code></td><td class="text-light">3</td></tr>
+                                    <tr><td><code>2</code></td><td class="text-light">2</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>實際範例</h3>
+                        <ul class="list-unstyled example-list">
+                            <li>
+                                <strong>四條 Ace:</strong> <code>As Ah Ac Ad</code><br>
+                                <small class="text-muted">代表您擁有 黑桃A ♠️, 紅心A ♥️, 梅花A ♣️, 和 方塊A ♦️。</small>
+                            </li>
+                            <li>
+                                <strong>Hero 的起手牌 (口袋對A):</strong> <code>Ah Ad</code><br>
+                                <small class="text-muted">代表您拿到一張紅心A和一張方塊A。</small>
+                            </li>
+                            <li>
+                                <strong>翻牌圈 (Flop) 的三張公牌:</strong> <code>Ks Td 2c</code><br>
+                                <small class="text-muted">代表公牌發出了 黑桃K ♠️, 方塊T ♦️, 和 梅花2 ♣️。</small>
+                            </li>
+                            <li>
+                                <strong>同花連張 (Suited Connectors):</strong> <code>8h 7h</code><br>
+                                <small class="text-muted">代表您拿到兩張同樣是紅心的連號牌 8♥ 和 7♥。</small>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="handHistory" tabindex="-1" aria-labelledby="handHistoryLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="handHistoryLabel">牌譜</h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label class="form-label">已建立的行動線：</label>
+                    <textarea class="form-control gen-hand-history" rows="5" readonly placeholder="此處將顯示您建立的行動順序..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-container">
+    <div class="text-center mb-4">
+        <h1 class="display-4">@ViewData["Title"]</h1>
+        <p>
+        </p>
+    </div>
+    <ul class="nav nav-tabs mb-3" id="pokerTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="preflop-tab" data-bs-toggle="tab" data-bs-target="#preflop-tab-pane-pane" type="button" role="tab" aria-controls="preflop-tab-pane-pane" aria-selected="true">
+                1. 翻前(Pre-flop)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="flop-tab" data-bs-toggle="tab" data-bs-target="#flop-tab-pane" type="button" role="tab" aria-controls="flop-tab-pane" aria-selected="false">
+                2. 翻牌圈(Flop)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="turn-tab" data-bs-toggle="tab" data-bs-target="#turn-tab-pane" type="button" role="tab" aria-controls="turn-tab-pane" aria-selected="false">
+                3. 轉牌圈(Turn)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="river-tab" data-bs-toggle="tab" data-bs-target="#river-tab-pane" type="button" role="tab" aria-controls="river-tab-pane" aria-selected="false">
+                4. 河牌圈(River)
+            </button>
+        </li>
+    </ul>
+    <div class="tab-content" id="pokerTabContent">
+
+        <div class="tab-pane fade show active" id="preflop-tab-pane-pane" role="tabpanel" aria-labelledby="setup-tab" tabindex="0">
+            <form id="preflopForm" method="post" action="#">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="SmallBlind" class="form-label d-block"></label>
+                            <div class="input-group">
+                                <input asp-for="SmallBlind" class="form-control" type="number" placeholder="例如: 0.5BB" />
+                                <span class="input-group-text">BB</span>
+                            </div>
+                            <span asp-validation-for="SmallBlind" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="BigBlind" class="form-label d-block"></label>
+                            <div class="input-group">
+                                <input asp-for="BigBlind" class="form-control" type="number" placeholder="例如: 1BB" />
+                                <span class="input-group-text">BB</span>
+                            </div>
+                            <span asp-validation-for="BigBlind" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="BigBlindAnte" class="form-label d-block"></label>
+                            <div class="input-group">
+                                <input asp-for="BigBlindAnte" class="form-control" type="number" placeholder="非必填" />
+                                <span class="input-group-text">BB</span>
+                            </div>
+                            <span asp-validation-for="BigBlindAnte" class="field-validation-error"></span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded-3">
+                            <h5 class="mb-3">Hero 設定</h5>
+                            <div class="form-group">
+                                <label asp-for="HeroPosition" class="form-label"></label>
+                                <select asp-for="HeroPosition" asp-items="@Model.PokerPositions" class="form-select">
+                                    <option value="">-- 請選擇 Hero 位置 --</option>
+                                </select>
+                                <span asp-validation-for="HeroPosition" class="field-validation-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="HeroStack" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="HeroStack" class="form-control" type="number" placeholder="Hero 的籌碼" />
+                                    <span class="input-group-text">BB</span>
+                                </div>
+                                <span asp-validation-for="HeroStack" class="field-validation-error"></span>
+                            </div>
+                            <!-- Hero 手牌輸入 -->
+                            <div class="form-group">
+                                <label asp-for="HeroHand" class="form-label"></label>
+                                <input asp-for="HeroHand" class="form-control" placeholder="例如: As Kd" autocomplete="off"/>
+                                <div id="heroHandHelp" class="form-text">
+                                    請使用標準格式，<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">點此查看表示方法</a>。
+                                </div>
+                                <span asp-validation-for="HeroHand" class="field-validation-error"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded-3">
+                            <h5 class="mb-3">Player 設定</h5>
+                            <div id="players-container">
+                                <!-- 動態產生的 Player 輸入區 -->
+                            </div>
+                            <button type="button" class="btn btn-outline-primary mt-2" id="add-player-btn">新增 Player</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 行動建立器 UI -->
+                <hr />
+                <h5 class="mt-4 mb-3">建立翻前行動線</h5>
+
+                @await Html.PartialAsync("_ActionBuilderPartial", new ActionBuilderViewModel { Prefix = "preflop", TargetProperty = "PreflopActions" })
+
+                <!-- 用於儲存最終行動線字串到 Model 的隱藏欄位 -->
+                <input type="hidden" asp-for="PreflopActions" id="action-sequence-hidden-input" />
+            </form>
+        </div>
+
+        <div class="tab-pane fade" id="flop-tab-pane" role="tabpanel" aria-labelledby="flop-tab" tabindex="0">
+            <form id="flopForm" method="post" action="#">
+                <h5 class="mb-4">輸入翻牌圈公牌</h5>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-md-8">
+
+                        <div class="form-group">
+
+                            <label asp-for="FlopCards" class="form-label"></label>
+
+                            <input asp-for="FlopCards" class="form-control form-control-lg text-center" placeholder="例如: Ah Kh Qh" autocomplete="off" />
+
+                            <div class="form-text text-center mt-2">
+
+                                請使用標準格式輸入三張公牌，<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">點此查看表示方法</a>。
+
+                            </div>
+
+                            <span asp-validation-for="FlopCards" class="field-validation-error d-block text-center"></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 行動建立器 UI -->
+                <hr />
+                <h5 class="mt-4 mb-3">建立翻前行動線</h5>
+
+                @await Html.PartialAsync("_ActionBuilderPartial", new ActionBuilderViewModel { Prefix = "flop", TargetProperty = "flopActions" })
+
+            </form>
+        </div>
+
+        <div class="tab-pane fade" id="turn-tab-pane" role="tabpanel" aria-labelledby="turn-tab" tabindex="0">
+            <form id="turnForm" method="post" action="#">
+                <h5 class="mb-4">輸入轉牌圈公牌</h5>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-md-8">
+
+                        <div class="form-group">
+
+                            <label asp-for="TurnCards" class="form-label"></label>
+
+                            <input asp-for="TurnCards" class="form-control form-control-lg text-center" placeholder="例如: Kh" autocomplete="off" />
+
+                            <div class="form-text text-center mt-2">
+
+                                請使用標準格式輸入一張轉牌，<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">點此查看表示方法</a>。
+
+                            </div>
+
+                            <span asp-validation-for="TurnCards" class="field-validation-error d-block text-center"></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 行動建立器 UI -->
+                <hr />
+                <h5 class="mt-4 mb-3">建立轉牌行動線</h5>
+
+                @await Html.PartialAsync("_ActionBuilderPartial", new ActionBuilderViewModel { Prefix = "turn", TargetProperty = "turnActions" })
+
+            </form>
+        </div>
+
+        <div class="tab-pane fade" id="river-tab-pane" role="tabpanel" aria-labelledby="river-tab" tabindex="0">
+            <form id="riverForm" method="post" action="#">
+                <h5 class="mb-4">輸入河牌圈公牌</h5>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-md-8">
+
+                        <div class="form-group">
+
+                            <label asp-for="RiverCards" class="form-label"></label>
+
+                            <input asp-for="RiverCards" class="form-control form-control-lg text-center" placeholder="例如: Ah" autocomplete="off" />
+
+                            <div class="form-text text-center mt-2">
+
+                                請使用標準格式輸入一張河牌，<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">點此查看表示方法</a>。
+
+                            </div>
+
+                            <span asp-validation-for="RiverCards" class="field-validation-error d-block text-center"></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 行動建立器 UI -->
+                <hr />
+                <h5 class="mt-4 mb-3">建立河牌行動線</h5>
+
+                @await Html.PartialAsync("_ActionBuilderPartial", new ActionBuilderViewModel { Prefix = "river", TargetProperty = "riverActions" })
+
+            </form>
+        </div>
+
+        <div class="tab-pane fade" id="turn-tab-pane" role="tabpanel" aria-labelledby="turn-tab" tabindex="0">
+            <h4>行動決策</h4>
+            <p>請在此處設計後續的行動輸入，例如翻前 (Pre-flop) 或翻後 (Post-flop) 的操作。</p>
+            <p>當您點擊下方的「分析」按鈕時，我們可以使用 JavaScript 讀取第一個 Tab 中的設定值，並將所有資料一起送到後端進行處理。</p>
+
+            <div class="alert alert-info">
+                <strong>提示：</strong> 您在「情境設定」分頁中輸入的任何資料都還在，您可以隨時切換回去查看或修改。
+            </div>
+        </div>
+    </div>
+
+
+
+
+    
+</div>
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+
+    <script>
+            // 動態新增 Player
+        document.getElementById('add-player-btn').addEventListener('click', function () {
+            updatePlayer();
+        });
+
+        // 移除 Player
+        document.getElementById('players-container').addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-player-btn')) {
+                e.target.closest('.player-input').remove();
+            }
+        });
+
+        function updatePlayer(){
+            const container = document.getElementById('players-container');
+            const idx = container.children.length;
+            const html = `
+            <div class="player-input row g-2 mb-2 align-items-end">
+                <div class="col-6">
+                    <select class="form-select player-position" required>
+                        <option value="">-- 請選擇 Player 位置 --</option>
+                            @foreach (var pos in Model.PokerPositions)
+                            {
+                                <option value="@pos.Value.Split(",")[0]">@pos.Text.Split(",")[0]</option>
+                            }
+                        </select>
+                        <span class="field-validation-error player-position-error"></span>
+                        </div>
+                            <div class="col-4">
+                            <input type="number" class="form-control player-stack" placeholder="Player 的籌碼" required />
+                            <span class="field-validation-error player-stack-error"></span>
+                        </div>
+                        <div class="col-2">
+                            <button type="button" class="btn btn-danger btn-sm remove-player-btn">移除</button>
+                        </div>
+                    </div>`;
+            container.insertAdjacentHTML('beforeend', html);
+
+            renderPlayerSelects();
+        }
+
+
+        // 取得所有 Player 資料，並更新行動線下拉選單
+        function updateActionPlayerDropdowns() {
+            const players = [];
+
+            // 先加入 Hero
+            const heroPos = document.querySelector('[name="HeroPosition"]')?.value;
+            if (heroPos) {
+                players.push({ position: heroPos, isHero: true });
+            }
+
+            // 再加入所有 Player
+            document.querySelectorAll('#players-container .player-input').forEach(function (el) {
+                const pos = el.querySelector('.player-position').value;
+                if (pos) players.push({ position: pos, isHero: false });
+            });
+
+            // 更新所有 action-player-select 下拉選單
+            document.querySelectorAll('.action-player-select').forEach(function (select) {
+                select.innerHTML = '<option value="">-- 請選擇 Player --</option>';
+                players.forEach(function (p) {
+                    const label = p.isHero ? `Hero（${p.position}）` : p.position;
+                    select.innerHTML += `<option value="${p.position}">${label}</option>`;
+                });
+            });
+        }
+
+        // 綁定事件
+        document.getElementById('players-container').addEventListener('change', updateActionPlayerDropdowns);
+        document.getElementById('players-container').addEventListener('input', updateActionPlayerDropdowns);
+        document.getElementById('add-player-btn').addEventListener('click', updateActionPlayerDropdowns);
+
+        // 初始化
+        updateActionPlayerDropdowns();
+        function GenHandHistory() {
+            var line = "";
+
+            var preflopLine = "";
+
+            var sb = $('#SmallBlind').val();
+            var bb = $('#BigBlind').val();
+            var bbAnte = $('#BigBlindAnte').val();
+
+            preflopLine += `小盲 ${sb} bb / 大盲 ${bb} bb`;
+
+            var isVaildBBAnte = numberVaild(bbAnte);
+            if (!isVaildBBAnte) {
+                preflopLine += `/ 大盲前注 ${bbAnte} bb`;
+            }
+
+            var heroHand = $('#HeroHand').val();
+            var heroBB = $('#HeroStack').val();
+            preflopLine += `\nHero後手：${heroBB} bb\n`;
+
+            // 多 Player 處理
+            document.querySelectorAll('#players-container .player-input').forEach(function (el, idx) {
+                var pos = el.querySelector('.player-position').value;
+                var stack = el.querySelector('.player-stack').value;
+                if (pos && stack) {
+                    preflopLine += `Player${idx + 1}（${pos}）後手：${stack} bb\n`;
+                }
+            });
+
+            preflopLine += `\nHero手牌：${heroHand}\n`;
+            preflopLine += "\nPreflop 翻前行動\n";
+            preflopLine += `${$('#PreflopActions').val()}`;
+            console.log(preflopLine);
+
+            var flopLine = "";
+            flopLine += "\nFlop 翻牌圈行動\n";
+            flopLine += $('#FlopCards').val() + "\n";
+            flopLine += $('#flopActions').val();
+            console.log(flopLine);
+
+            var turnLine = "";
+            turnLine += "\nTurn 轉牌圈行動\n";
+            turnLine += $('#TurnCards').val() + "\n";
+            turnLine += $('#turnActions').val();
+            console.log(turnLine);
+
+            var riverLine = "";
+            riverLine += "\nRiver 河牌圈行動\n";
+            riverLine += $('#RiverCards').val() + "\n";
+            riverLine += $('#riverActions').val();
+            console.log(riverLine);
+
+            line += preflopLine + "\n" + flopLine + "\n" + turnLine + "\n" + riverLine;
+            console.log(line);
+
+            var showline = document.querySelector('.gen-hand-history');
+            showline.value = line;
+            $('#handHistory').modal('show');
+            document.querySelector('.gen-hand-history').style.height = '650px'
+        }
+
+        function numberVaild(valueString){
+            var numericValue = parseFloat(valueString);
+            var isVaildBB = isNaN(numericValue) || numericValue <= 0;
+            return isVaildBB;
+        }
+
+        function renderPlayerSelects() {
+            const selectedPositions = Array.from(document.querySelectorAll('.player-position'))
+                .map(sel => sel.value)
+                .filter(v => v);
+
+            document.querySelectorAll('.player-position').forEach(function(select) {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">-- 請選擇 Player 位置 --</option>';
+                window.allPokerPositions.forEach(function(pos) {
+                    if (!selectedPositions.includes(pos.value) || pos.value === currentValue) {
+                        const opt = document.createElement('option');
+                        opt.value = pos.value;
+                        opt.textContent = pos.text;
+                        if (pos.value === currentValue) opt.selected = true;
+                        select.appendChild(opt);
+                    }
+                });
+            });
+            updateActionPlayerDropdowns();
+        }
+        window.allPokerPositions = [
+        @foreach (var pos in Model.PokerPositions)
+        {
+            @: { value: '@Html.Raw(@pos.Value.Split(",")[0])', text: '@Html.Raw(pos.Text.Split(",")[0])' },
+        }
+        ];
+
+        // 刪除
+        document.getElementById('players-container').addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-player-btn')) {
+                e.target.closest('.player-input').remove();
+                renderPlayerSelects();
+            }
+        });
+
+        // 位置選擇變動
+        document.getElementById('players-container').addEventListener('change', function(e) {
+            if (e.target.classList.contains('player-position')) {
+                renderPlayerSelects();
+            }
+        });
+
+        // 初始化
+        renderPlayerSelects();
+    </script>
+}

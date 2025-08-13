@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Poker Pro</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts - Noto Sans TC for better Chinese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bs-dark-rgb: 33, 37, 41;
+            --bs-primary-rgb: 0, 123, 255;
+            --bs-secondary-rgb: 108, 117, 125;
+        }
+
+        /* --- Sticky Footer 修正開始 --- */
+        html {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        main {
+            flex-grow: 1; /* 讓主內容區塊填滿所有可用空間，將頁腳推到底部 */
+        }
+        /* --- Sticky Footer 修正結束 --- */
+
+        .navbar-dark {
+            background-color: rgba(var(--bs-dark-rgb), 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-section {
+            background-image: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 1)), url('https://placehold.co/1920x1080/212529/495057?text=Poker+Table');
+            background-size: cover;
+            background-position: center;
+            padding: 8rem 0;
+            color: white;
+        }
+
+            .hero-section .display-4 {
+                font-weight: 700;
+                text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            }
+
+        .tool-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+            .tool-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 10px 30px rgba(var(--bs-primary-rgb), 0.2);
+            }
+
+            .tool-card .card-body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .tool-card .card-title {
+                color: #0d6efd; /* Bootstrap Primary Color */
+            }
+
+            .tool-card .card-text {
+                flex-grow: 1;
+            }
+
+        .tool-icon {
+            font-size: 3rem;
+            color: #0d6efd;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 60px;
+                height: 4px;
+                background-color: #0d6efd;
+            }
+
+
+        /* --- 提高選擇器優先級以覆蓋 CSS 隔離樣式 --- */
+        body > footer.footer {
+            position: relative;
+            background-color: #1c1c1c;
+            padding: 2rem 0;
+            border-top: 1px solid #333;
+            flex-shrink: 0; /* 防止頁腳在 flex 佈局中被壓縮 */
+        }
+        /* --- Textarea 深色風格 --- */
+        textarea.form-control {
+            background-color: #2a2a2e;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+
+            textarea.form-control:focus {
+                background-color: #2a2a2e;
+                color: #fff;
+                border-color: var(--bs-primary);
+                box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+            }
+
+            textarea.form-control:read-only {
+                background-color: #212529;
+                color: #adb5bd;
+            }
+
+                textarea.form-control:read-only:focus {
+                    box-shadow: none;
+                    border-color: #444;
+                }
+    </style>
+</head>
+<body>
+    <!-- 導覽列 -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-spade-fill"></i>
+                Poker Pro Tools
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">所有工具</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">教學</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">關於我們</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容 -->
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="border-top footer  text-muted mt-2">
+        <div class="container text-center">
+            <p>&copy; 2025 Poker Pro Tools. All Rights Reserved.</p>
+            <p>
+                <a href="#" class="text-white-50 me-3"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-white-50 me-3"><i class="bi bi-youtube"></i></a>
+                <a href="#" class="text-white-50"><i class="bi bi-github"></i></a>
+            </p>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
